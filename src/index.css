@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+:root {
+  --sel-magenta: #e40a63;
+  --sel-magenta-deep: #d20150;
+  --sel-black: #000000;
+  --sel-ink: #121216;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--sel-magenta-deep);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Wide thin architectural display lettering matching the exact reference hero */
+.font-display-ref {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-variation-settings: 'wdth' 125;
+  font-stretch: 125%;
+  font-weight: 300;
+}
+
+/* Ultra-clean, easy-to-read editorial headings */
+.font-display-heading {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.028em;
+}
+
+/* Exact vivid magenta studio surface */
+.sel-bg-magenta {
+  background: radial-gradient(
+    circle at 50% 44%,
+    #f01570 0%,
+    #e20860 52%,
+    #cf0150 100%
+  );
+}
+
+/* Soft studio backlight halo behind the hero bunny */
+.sel-bunny-halo {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 198, 224, 0.52) 0%,
+    rgba(255, 118, 178, 0.24) 40%,
+    rgba(228, 10, 99, 0) 72%
+  );
+}
+
+/* Sleek tactile hero service card with crisp border & soft elevation */
+.sel-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: #121216;
+  box-shadow:
+    0 18px 42px rgba(90, 0, 36, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+  transform-style: preserve-3d;
+}
+
+.sel-hero-card:hover,
+.sel-hero-card[data-active='true'] {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow:
+    0 26px 56px rgba(82, 0, 32, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Smooth rounded white cards matching the exact Inner Circle style */
+.sel-white-card {
+  background: #ffffff;
+  color: #121216;
+  border-radius: 22px;
+  box-shadow: 0 22px 58px rgba(96, 0, 38, 0.24);
+  transition:
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease,
+    background-color 220ms ease;
+}
+
+.sel-white-card:hover {
+  box-shadow: 0 28px 66px rgba(96, 0, 38, 0.32);
+}
+
+/* Dark obsidian card for pure black spin-bike sections */
+.sel-dark-card {
+  background: rgba(14, 14, 18, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  box-shadow: 0 26px 68px rgba(0, 0, 0, 0.55);
+}
+
+/* Left readability scrim on dark spin-bike scenes */
+.sel-bike-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.94) 44%,
+    rgba(0, 0, 0, 0.18) 66%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Right readability scrim when cycle bunny rides on the left */
+.sel-bike-scrim-right {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.94) 44%,
+    rgba(0, 0, 0, 0.18) 66%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Seamless video blend for pure-black pedaling bunny */
+.sel-bike-video {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+}
+
+.sel-bike-video-left {
+  mix-blend-mode: lighten;
+  transform: scaleX(-1);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+}
+
+/* Subtle ambient living breath for center idle bunny */
+@keyframes sel-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.015);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.022);
+  }
+}
+
+.sel-breathe {
+  animation: sel-breathe 5.2s ease-in-out infinite;
+}
+
+@keyframes sel-scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.sel-scroll-cue {
+  animation: sel-scroll-cue 2.2s ease-in-out infinite;
+}
+
+@keyframes sel-bunny-idle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.sel-bunny-idle {
+  animation: sel-bunny-idle 3.6s ease-in-out infinite;
+}
+
+@keyframes sel-mandala-drift {
+  0% {
+    transform: scale(1.04) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+.sel-mandala-drift {
+  animation: sel-mandala-drift 28s ease-in-out infinite;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sel-breathe,
+  .sel-scroll-cue,
+  .sel-bunny-idle,
+  .sel-mandala-drift,
+  .sel-funnel-pulse,
+  .sel-typing-dot {
+    animation: none !important;
+  }
+
+  .sel-white-card,
+  .sel-flip-inner {
+    transition: none !important;
+  }
+}
+
+/* 3D Chaos-to-Order card flip */
+.sel-flip-scene {
+  perspective: 1100px;
+}
+
+.sel-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+.sel-flip-inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+
+.sel-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.sel-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Glowing hot-magenta particle streaming across CRM funnel bars */
+@keyframes sel-funnel-pulse {
+  0% {
+    left: -10%;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
+}
+
+.sel-funnel-pulse {
+  animation: sel-funnel-pulse 860ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* AI Agent live typing indicator */
+@keyframes sel-typing-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.sel-typing-dot {
+  animation: sel-typing-dot 1.1s ease-in-out infinite;
+}

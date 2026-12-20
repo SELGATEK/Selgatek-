@@ -1,0 +1,6 @@
+{
+  "name": "SELGATEK — Motion-First AI Business Solutions",
+  "description": "An immersive, cinematic, experimental motion-first digital experience and interactive AI solution architecture platform for SELGATEK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
